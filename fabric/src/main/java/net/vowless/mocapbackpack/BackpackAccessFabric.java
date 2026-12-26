@@ -13,7 +13,7 @@ public class BackpackAccessFabric implements BackpackAccess
 
 	@Override public void set(Player player, ItemStack backpack)
 	{
-		ComponentUtils.getComponent(player).ifPresent((data) ->
+		ComponentUtils.getComponentOptional(player).ifPresent((data) ->
 		{
 			data.remove();
 			if (!backpack.isEmpty()) { data.equipBackpack(backpack); }
