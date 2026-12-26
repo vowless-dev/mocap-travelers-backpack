@@ -1,9 +1,6 @@
 package net.vowless.mocapbackpack;
 
-import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.TagParser;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -20,7 +17,7 @@ import java.util.WeakHashMap;
 /** Backpack on the back of the player, without items stored in it. */
 public class WornBackpack implements MocapStateAction
 {
-	private static final String CONTENTS = "travelersbackpack:backpack_container";
+	private static final List<String> CONTENTS = List.of("Inventory", "CraftingInventory");
 	private static final Map<Player, Encoded> cache = new WeakHashMap<>();
 	private final String backpack;
 
@@ -48,12 +45,10 @@ public class WornBackpack implements MocapStateAction
 		if (last != null && ItemStack.matches(last.itemStack, itemStack)) { return last.data; }
 
 		ItemStack copy = itemStack.copy();
-		List<DataComponentType<?>> contents = copy.getComponents().keySet().stream()
-				.filter((type) -> CONTENTS.equals(String.valueOf(BuiltInRegistries.DATA_COMPONENT_TYPE.getKey(type)))).toList();
-		contents.forEach(copy::remove);
+		if (copy.getTag() != null) { CONTENTS.forEach(copy.getTag()::remove); }
+		copy.setCount(1);
 
-		String data = ItemStack.CODEC.encodeStart(player.registryAccess().createSerializationContext(NbtOps.INSTANCE), copy)
-				.resultOrPartial((error) -> MocapBackpack.LOGGER.warn("Failed to save backpack: {}", error)).map(String::valueOf).orElse("");
+		String data = copy.save(new CompoundTag()).toString();
 		cache.put(player, new Encoded(itemStack.copy(), data));
 		return data;
 	}
@@ -80,11 +75,7 @@ public class WornBackpack implements MocapStateAction
 		try
 		{
 			ItemStack itemStack = ItemStack.EMPTY;
-			if (!backpack.isEmpty())
-			{
-				CompoundTag tag = TagParser.parseTag(backpack);
-				itemStack = ItemStack.CODEC.parse(actor.registryAccess().createSerializationContext(NbtOps.INSTANCE), tag).getOrThrow();
-			}
+			if (!backpack.isEmpty()) { itemStack = ItemStack.of(TagParser.parseTag(backpack)); }
 			MocapBackpack.access.set(actor, itemStack);
 		}
 		catch (Exception e)
