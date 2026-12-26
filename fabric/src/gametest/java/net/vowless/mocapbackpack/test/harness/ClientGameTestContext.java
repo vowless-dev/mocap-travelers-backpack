@@ -188,6 +188,17 @@ public class ClientGameTestContext
 			waitTick();
 		}
 
+		/** Mappings are changed directly, because more than one can use the same key. */
+		public void holdKey(Function<Options, KeyMapping> function)
+		{
+			runOnClient((minecraft) -> function.apply(minecraft.options).setDown(true));
+		}
+
+		public void releaseKey(Function<Options, KeyMapping> function)
+		{
+			runOnClient((minecraft) -> function.apply(minecraft.options).setDown(false));
+		}
+
 		public void holdKeyFor(Function<Options, KeyMapping> function, int ticks)
 		{
 			InputConstants.Key key = getKey(function);
