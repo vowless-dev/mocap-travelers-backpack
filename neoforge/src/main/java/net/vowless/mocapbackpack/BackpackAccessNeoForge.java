@@ -1,6 +1,6 @@
 package net.vowless.mocapbackpack;
 
-import com.tiviacz.travelersbackpack.attachment.AttachmentUtils;
+import com.tiviacz.travelersbackpack.capability.AttachmentUtils;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
