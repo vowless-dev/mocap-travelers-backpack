@@ -1,6 +1,6 @@
 package net.vowless.mocapbackpack.test;
 
-import com.tiviacz.travelersbackpack.attachment.AttachmentUtils;
+import com.tiviacz.travelersbackpack.component.ComponentUtils;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
@@ -21,11 +21,11 @@ public class BackpackTest implements FabricClientGameTest
 		ctx.runOnClient((minecraft) -> minecraft.options.pauseOnLostFocus = false);
 		try (TestSingleplayerContext world = ctx.worldBuilder().adjustSettings((state) -> state.setAllowCommands(true)).create())
 		{
-			world.getConnection().waitForChunksRender();
+			world.getClientWorld().waitForChunksRender();
 			command(ctx, world, "mocap settings recording start_instantly true");
 			command(ctx, world, "mocap recording start");
 			ctx.waitTicks(20);
-			world.getServer().runOnServer((server) -> AttachmentUtils.equipBackpack(player(server), backpack()));
+			world.getServer().runOnServer((server) -> ComponentUtils.equipBackpack(player(server), backpack()));
 			ctx.waitTicks(3);
 			System.out.println("TB: recorded player wears " + worn(world, false));
 			check(worn(world, false).contains("travelersbackpack:"), "player should wear the backpack");
