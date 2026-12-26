@@ -15,8 +15,12 @@ public class BackpackAccessNeoForge implements BackpackAccess
 	{
 		AttachmentUtils.getAttachment(player).ifPresent((data) ->
 		{
-			data.remove();
-			if (!backpack.isEmpty()) { data.equipBackpack(backpack); }
+			data.removeWearable();
+			if (!backpack.isEmpty())
+			{
+				data.setWearable(backpack);
+				data.setContents(backpack);
+			}
 			data.synchronise();
 		});
 	}
