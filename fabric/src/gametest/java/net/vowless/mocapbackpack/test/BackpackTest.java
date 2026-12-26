@@ -21,7 +21,7 @@ public class BackpackTest implements FabricClientGameTest
 		ctx.runOnClient((minecraft) -> minecraft.options.pauseOnLostFocus = false);
 		try (TestSingleplayerContext world = ctx.worldBuilder().adjustSettings((state) -> state.setAllowCommands(true)).create())
 		{
-			world.getConnection().waitForChunksRender();
+			world.getClientLevel().waitForChunksRender();
 			command(ctx, world, "mocap settings recording start_instantly true");
 			command(ctx, world, "mocap recording start");
 			ctx.waitTicks(20);
