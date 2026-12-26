@@ -82,7 +82,7 @@ public class WornBackpack implements MocapStateAction
 			ItemStack itemStack = ItemStack.EMPTY;
 			if (!backpack.isEmpty())
 			{
-				CompoundTag tag = TagParser.parseCompoundFully(backpack);
+				CompoundTag tag = TagParser.parseTag(backpack);
 				itemStack = ItemStack.CODEC.parse(actor.registryAccess().createSerializationContext(NbtOps.INSTANCE), tag).getOrThrow();
 			}
 			MocapBackpack.access.set(actor, itemStack);
