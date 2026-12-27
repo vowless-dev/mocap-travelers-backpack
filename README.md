@@ -1,8 +1,13 @@
 # Mocap Plus - Traveler's Backpack
 
-Makes backpacks from [Traveler's Backpack](https://modrinth.com/mod/travelersbackpack) show up in mocap recordings. Old recordings need to be redone.
+Makes backpacks from [Traveler's Backpack](https://modrinth.com/mod/travelersbackpack) show up in mocap recordings. Actors put them on and take them off like the recorded player.
 
-Needs [Mocap Plus](https://modrinth.com/mod/mocap-plus). Only needed on the server.
+**How to use it**
+1. Install [Mocap Plus](https://modrinth.com/mod/mocap-plus), Traveler's Backpack and this addon
+2. Record with `/mocap record <name>` and stop with `/mocap stop`
+3. Play it with `/mocap play <name>`
+
+Only the server needs this addon. Recordings from before you installed it need to be redone.
 
 ## Building
 
